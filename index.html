@@ -165,10 +165,12 @@
           Kemas aplikasi desktop, layanan Windows Service, shortcut, dan uninstaller bersih menjadi satu berkas <code>Setup.exe</code> modern tanpa label pembatasan komersial dan tanpa runtime browser.
         </p>
         <div class="cta-row">
-          <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-primary" download>
-            <span data-i18n="btn_download">Unduh NantaraSetup v0.1.0 (x64)</span>
+          <a href="/releases/NantaraSetup-v0.1.0-windows-x64-Setup.exe" class="btn-primary" download>
+            <span data-i18n="btn_download">Unduh Installer .EXE v0.1.0 (2.04 MB)</span>
           </a>
-          <a href="#usage" class="btn-secondary" data-i18n="btn_docs">Panduan JSON 1-Menit</a>
+          <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-secondary" download>
+            <span data-i18n="btn_zip">Portable .ZIP (1.17 MB)</span>
+          </a>
           <a href="#donate" class="btn-donate" data-i18n="btn_support">Donasi / Dukungan Komersial</a>
         </div>
       </div>
@@ -261,11 +263,19 @@ nantara-setup.exe build installer.json -o Aplikasi_v1.0.0_Setup.exe</pre></div>
         </thead>
         <tbody>
           <tr>
-            <td><strong>NantaraSetup Binary Suite</strong> (<code>nantara-setup.exe</code> + <code>nantara-stub.exe</code>)</td>
+            <td><strong>NantaraSetup Installer (<code>Setup.exe</code>)</strong> &mdash; Auto PATH &amp; Uninstaller</td>
             <td><code>v0.1.0</code></td>
             <td>Windows 10 / 11 (x64)</td>
             <td>
-              <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-primary" style="padding:8px 14px;font-size:13px;" download>Download .ZIP</a>
+              <a href="/releases/NantaraSetup-v0.1.0-windows-x64-Setup.exe" class="btn-primary" style="padding:8px 14px;font-size:13px;" download>Download .EXE (2.04 MB)</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>NantaraSetup Portable Suite</strong> (<code>nantara-setup.exe</code> + <code>nantara-stub.exe</code>)</td>
+            <td><code>v0.1.0</code></td>
+            <td>Windows 10 / 11 (x64)</td>
+            <td>
+              <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-secondary" style="padding:8px 14px;font-size:13px;" download>Download .ZIP (1.17 MB)</a>
               <a href="/releases/SHA256SUMS.txt" class="btn-secondary" style="padding:8px 14px;font-size:13px;margin-left:6px;">SHA256SUMS.txt</a>
             </td>
           </tr>
@@ -321,8 +331,8 @@ nantara-setup.exe build installer.json -o Aplikasi_v1.0.0_Setup.exe</pre></div>
         hero_t1: "Independent Windows Installer Builder,",
         hero_t2: "Lightweight & Fast",
         hero_sub: "Package desktop apps, Windows Services, shortcuts, and a clean uninstaller into a single modern Setup.exe without non-commercial restrictions or heavy browser runtimes.",
-        btn_download: "Download NantaraSetup v0.1.0 (x64)",
-        btn_docs: "1-Minute JSON Guide",
+        btn_download: "Download Installer .EXE v0.1.0 (2.04 MB)",
+        btn_zip: "Portable .ZIP (1.17 MB)",
         btn_support: "Donate / Commercial Support",
         m_stub: "Stub Size",
         m_overlay: "PE Overlay",

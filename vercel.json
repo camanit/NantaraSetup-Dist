@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/releases/(.*)\\.zip",
+      "source": "/releases/(.*)\\.(zip|exe)",
       "headers": [
         { "key": "Content-Disposition", "value": "attachment" }
       ]

@@ -14,9 +14,10 @@
 
 ## 📥 Unduh Rilis Terbaru
 
-| Paket | Versi | Platform | Verifikasi | Unduh |
+| Paket | Versi | Ukuran | Verifikasi | Unduh |
 | :--- | :--- | :--- | :--- | :--- |
-| **NantaraSetup Binary Suite** (`nantara-setup.exe` + `nantara-stub.exe`) | `v0.1.0` | Windows 10 / 11 (x64) | [`SHA256SUMS.txt`](releases/SHA256SUMS.txt) | [⬇️ **Download NantaraSetup-v0.1.0-windows-x64.zip**](releases/NantaraSetup-v0.1.0-windows-x64.zip?raw=true) |
+| **NantaraSetup Windows Installer** (`Setup.exe` — Auto PATH & Uninstaller) | `v0.1.0` | `2.04 MB` | [`SHA256SUMS.txt`](releases/SHA256SUMS.txt) | [⬇️ **Download Setup.exe**](releases/NantaraSetup-v0.1.0-windows-x64-Setup.exe?raw=true) |
+| **NantaraSetup Portable Suite** (`nantara-setup.exe` + `nantara-stub.exe`) | `v0.1.0` | `1.17 MB` | [`SHA256SUMS.txt`](releases/SHA256SUMS.txt) | [⬇️ **Download .ZIP**](releases/NantaraSetup-v0.1.0-windows-x64.zip?raw=true) |
 
 ---
 
