@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NantaraSetup — Native Windows Installer Builder (Rust)</title>
+  <meta name="description" content="Pembuat installer Windows mandiri berbasis Rust + Win32. Ringan (~0.94 MB stub), streaming PE overlay, gratis untuk personal & komersial." />
+  <link rel="icon" type="image/x-icon" href="/assets/nantara.ico" />
+  <style>
+    :root {
+      --bg: #050914;
+      --bg-soft: #0b1222;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --blue-deep: #0284c7;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(2,132,199,0.18), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(56,189,248,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(5, 9, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 14px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    .brand span { color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+    .nav-right a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .nav-right a:hover { color: #fff; }
+    .lang-btn {
+      background: rgba(56,189,248,0.12); border: 1px solid var(--border); color: var(--blue);
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; padding: 42px 0 32px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.35);
+      color: var(--green); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.15; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.6px; }
+    h1 .hl { background: linear-gradient(90deg, #38bdf8, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--muted); font-size: 16.5px; max-width: 580px; margin-bottom: 28px; }
+    @media (max-width: 860px) { .hero-sub { margin-left: auto; margin-right: auto; } }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 860px) { .cta-row { justify-content: center; } }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #06b6d4); color: #fff; text-decoration: none;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
+      box-shadow: 0 8px 25px rgba(2,132,199,0.35); display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0;
+      text-decoration: none; padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 14.5px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-donate {
+      background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.45); color: var(--amber);
+      text-decoration: none; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .hero-card img { width: 170px; height: 170px; object-fit: contain; margin-bottom: 14px; filter: drop-shadow(0 10px 24px rgba(56,189,248,0.28)); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .metric { background: rgba(2,6,23,0.65); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 6px; }
+    .metric b { display: block; font-size: 17px; color: var(--blue); }
+    .metric span { font-size: 11px; color: var(--muted); }
+
+    section { padding: 48px 0; }
+    .sec-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .sec-sub { color: var(--muted); text-align: center; max-width: 650px; margin: 0 auto 30px; font-size: 14.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .feat-card h3 { font-size: 16.5px; margin-bottom: 8px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .feat-card p { color: var(--muted); font-size: 13.8px; }
+
+    .code-box {
+      background: #020617; border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      font-family: Consolas, 'Courier New', monospace; font-size: 13px; color: #bae6fd; overflow-x: auto;
+    }
+    .overlay-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px;
+    }
+    .ov-part {
+      padding: 10px 16px; border-radius: 10px; font-family: monospace; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card);
+    }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+    th { background: rgba(2,132,199,0.12); color: var(--blue); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .donate-box {
+      background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(15,23,42,0.95));
+      border: 1px solid rgba(251,191,36,0.35); border-radius: 18px; padding: 32px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 780px) { .donate-box { grid-template-columns: 1fr; } }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 22px; margin-top: 30px;
+      color: var(--muted); font-size: 13.5px;
+    }
+    .foot-inner {
+      max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="/" class="brand">
+        <img src="/assets/nantara-icon.png" alt="NantaraSetup" />
+        <div>Nantara<span>Setup</span></div>
+      </a>
+      <div class="nav-right">
+        <a href="#features" data-i18n="nav_features">Fitur</a>
+        <a href="#download" data-i18n="nav_download">Unduh</a>
+        <a href="#donate" data-i18n="nav_donate">Donasi &amp; Support</a>
+        <a href="/privacy" data-i18n="nav_privacy">Privasi</a>
+        <a href="/terms" data-i18n="nav_terms">Ketentuan</a>
+        <button class="lang-btn" id="langToggle" type="button">EN / ID</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill" data-i18n="hero_badge">100% Gratis &amp; Bebas Komersial &bull; Pure Rust + Win32</div>
+        <h1><span data-i18n="hero_t1">Pembuat Installer Windows</span> <span class="hl" data-i18n="hero_t2">Mandiri, Ringan &amp; Cepat</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Kemas aplikasi desktop, layanan Windows Service, shortcut, dan uninstaller bersih menjadi satu berkas <code>Setup.exe</code> modern tanpa label pembatasan komersial dan tanpa runtime browser.
+        </p>
+        <div class="cta-row">
+          <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-primary" download>
+            <span data-i18n="btn_download">Unduh NantaraSetup v0.1.0 (x64)</span>
+          </a>
+          <a href="#usage" class="btn-secondary" data-i18n="btn_docs">Panduan JSON 1-Menit</a>
+          <a href="#donate" class="btn-donate" data-i18n="btn_support">Donasi / Dukungan Komersial</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="/assets/nantara-icon.png" alt="NantaraSetup Cube Logo" />
+        <div style="font-weight:800;font-size:18px;color:#fff;">NantaraSetup v0.1.0</div>
+        <div style="font-size:12.5px;color:#94a3b8;">Compiler + Win32 Stub + Uninstaller</div>
+        <div class="metrics">
+          <div class="metric"><b>0.94 MB</b><span data-i18n="m_stub">Ukuran Stub</span></div>
+          <div class="metric"><b>NANTARA1</b><span data-i18n="m_overlay">PE Overlay</span></div>
+          <div class="metric"><b>100%</b><span data-i18n="m_free">Bebas Royalti</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="features">
+      <h2 class="sec-title" data-i18n="arch_title">Arsitektur PE Overlay yang Cerdas &amp; Siap Code Signing</h2>
+      <p class="sec-sub" data-i18n="arch_sub">Menggabungkan stub Win32 natif dengan payload ZIP secara streaming dari disk dan kompatibel dengan Authenticode <code>signtool.exe</code>.</p>
+
+      <div class="overlay-bar">
+        <div class="ov-part" style="border-color:#38bdf8;color:#38bdf8;">[ nantara-stub.exe (~0.94 MB) ]</div>
+        <div class="ov-part" style="border-color:#34d399;color:#34d399;">+ [ payload.zip (Deflate Streaming) ]</div>
+        <div class="ov-part" style="border-color:#a78bfa;color:#a78bfa;">+ [ manifest.json + sizes (16 B) ]</div>
+        <div class="ov-part" style="border-color:#fbbf24;color:#fbbf24;">+ [ Magic: NANTARA1 ]</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="feat-card">
+          <h3>&#9889; <span data-i18n="f1_t">Stub Win32 Natif (~0.94 MB)</span></h3>
+          <p data-i18n="f1_d">UI Wizard ComCtl32 v6 modern (Welcome, Browse folder, ProgressBar, Finish) tanpa mempaketkan WebView2/Electron.</p>
+        </div>
+        <div class="feat-card">
+          <h3>&#128190; <span data-i18n="f2_t">Ekstraksi Streaming Hemat RAM</span></h3>
+          <p data-i18n="f2_d">Menggunakan <code>SectionReader</code> langsung dari berkas di disk, aman untuk installer berukuran ratusan MB.</p>
+        </div>
+        <div class="feat-card">
+          <h3>&#128736; <span data-i18n="f3_t">Registry, Service &amp; Context Menu</span></h3>
+          <p data-i18n="f3_d">Otomatis mendaftarkan Add/Remove Programs, shortcut Desktop/Start Menu, autostart, PATH sistem, dan Windows Service.</p>
+        </div>
+        <div class="feat-card">
+          <h3>&#129529; <span data-i18n="f4_t">Uninstaller Bersih Berbasis %TEMP%</span></h3>
+          <p data-i18n="f4_d">Menyalin stub depan menjadi <code>uninstall.exe</code> beserta <code>install_manifest.json</code> untuk mencopot berkas sampai ke folder induk.</p>
+        </div>
+        <div class="feat-card">
+          <h3>&#128274; <span data-i18n="f5_t">Kompatibel Authenticode Signing</span></h3>
+          <p data-i18n="f5_d"><code>locate_overlay()</code> memeriksa offset <em>Certificate Table</em> PE sehingga payload tetap terbaca setelah ditandatangani EV Code Signing.</p>
+        </div>
+        <div class="feat-card">
+          <h3>&#128188; <span data-i18n="f6_t">Bebas Komersial Tanpa Watermark</span></h3>
+          <p data-i18n="f6_d">Berlisensi MIT / Apache-2.0 — bebas dipakai perusahaan untuk merilis software komersial tanpa label <em>Non-commercial use only</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usage -->
+    <section id="usage">
+      <h2 class="sec-title" data-i18n="use_title">1 Konfigurasi JSON, 1 Perintah Build</h2>
+      <p class="sec-sub" data-i18n="use_sub">Tidak perlu mempelajari bahasa skrip baru. Cukup buat berkas JSON lalu kompilasi dengan <code>nantara-setup.exe</code>.</p>
+      <div class="code-box"><pre>{
+  "app_name": "Aplikasi Enterprise",
+  "app_version": "1.0.0",
+  "publisher": "Perusahaan Anda",
+  "default_install_dir": "{pf}\\AplikasiEnterprise",
+  "main_exe": "app.exe",
+  "require_admin": true,
+  "files": [
+    { "source": "dist/app.exe", "dest_dir": "." },
+    { "source": "dist/assets", "dest_dir": "assets" }
+  ]
+}
+
+# Jalankan build:
+nantara-setup.exe build installer.json -o Aplikasi_v1.0.0_Setup.exe</pre></div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <h2 class="sec-title" data-i18n="dl_title">Unduhan &amp; Verifikasi</h2>
+      <p class="sec-sub" data-i18n="dl_sub">Semua rilis tersedia langsung dengan checksum SHA-256 resmi.</p>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_pkg">Paket</th>
+            <th data-i18n="th_ver">Versi</th>
+            <th data-i18n="th_plat">Platform</th>
+            <th data-i18n="th_act">Tautan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NantaraSetup Binary Suite</strong> (<code>nantara-setup.exe</code> + <code>nantara-stub.exe</code>)</td>
+            <td><code>v0.1.0</code></td>
+            <td>Windows 10 / 11 (x64)</td>
+            <td>
+              <a href="/releases/NantaraSetup-v0.1.0-windows-x64.zip" class="btn-primary" style="padding:8px 14px;font-size:13px;" download>Download .ZIP</a>
+              <a href="/releases/SHA256SUMS.txt" class="btn-secondary" style="padding:8px 14px;font-size:13px;margin-left:6px;">SHA256SUMS.txt</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Donation & Commercial Support -->
+    <section id="donate">
+      <div class="donate-box">
+        <div>
+          <h2 style="font-size:24px;color:#fbbf24;margin-bottom:10px;" data-i18n="don_title">Dukung NantaraSetup &amp; Layanan Support Enterprise</h2>
+          <p style="color:#e2e8f0;font-size:14.8px;margin-bottom:12px;" data-i18n="don_desc">
+            NantaraSetup dapat dipakai gratis tanpa batas untuk proyek pribadi maupun komersial. Jika proyek atau perusahaan Anda terbantu, Anda dapat memberikan <strong>donasi sukarela</strong> atau memesan paket <strong>Dukungan Komersial</strong> (Custom Wizard Branding, Integrasi CI/CD &amp; Code Signing, serta Priority Support).
+          </p>
+          <ul style="color:#cbd5e1;font-size:13.8px;padding-left:18px;">
+            <li data-i18n="don_l1">Donasi Komunitas: Mendanai pengembangan kompresi Zstd/LZMA2 &amp; fitur baru</li>
+            <li data-i18n="don_l2">Commercial Support Pack: Bantuan integrasi untuk perusahaan &amp; instansi</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="https://wa.me/6281260006666?text=Halo%20Tim%20NantaraSetup%2C%20saya%20ingin%20berdonasi%20/%20konsultasi%20Commercial%20Support." target="_blank" rel="noopener" class="btn-donate" style="justify-content:center;">
+            &#128150; <span data-i18n="don_btn1">Donasi / Hubungi Support (WhatsApp)</span>
+          </a>
+          <a href="https://github.com/camanit/NantaraSetup-Dist" target="_blank" rel="noopener" class="btn-secondary" style="justify-content:center;">
+            &#11088; <span data-i18n="don_btn2">Beri Bintang di GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div>&copy; 2026 NantaraSetup &mdash; PT Antivirus Ancaman Indonesia / CTARTech Ecosystem</div>
+      <div class="foot-links">
+        <a href="/privacy" data-i18n="nav_privacy">Kebijakan Privasi</a>
+        <a href="/terms" data-i18n="nav_terms">Ketentuan Penggunaan</a>
+        <a href="/releases/SHA256SUMS.txt">SHA256SUMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      en: {
+        nav_features: "Features",
+        nav_download: "Download",
+        nav_donate: "Donate & Support",
+        nav_privacy: "Privacy Policy",
+        nav_terms: "Terms of Use",
+        hero_badge: "100% Free & Commercial-Friendly • Pure Rust + Win32",
+        hero_t1: "Independent Windows Installer Builder,",
+        hero_t2: "Lightweight & Fast",
+        hero_sub: "Package desktop apps, Windows Services, shortcuts, and a clean uninstaller into a single modern Setup.exe without non-commercial restrictions or heavy browser runtimes.",
+        btn_download: "Download NantaraSetup v0.1.0 (x64)",
+        btn_docs: "1-Minute JSON Guide",
+        btn_support: "Donate / Commercial Support",
+        m_stub: "Stub Size",
+        m_overlay: "PE Overlay",
+        m_free: "Royalty-Free",
+        arch_title: "Smart PE Overlay Architecture, Code-Signing Ready",
+        arch_sub: "Combines a native Win32 stub with a streaming ZIP payload and stays compatible with Authenticode signtool.exe.",
+        f1_t: "Native Win32 Stub (~0.94 MB)",
+        f1_d: "Modern ComCtl32 v6 Wizard UI (Welcome, Folder Browse, ProgressBar, Finish) without bundling WebView2 or Electron.",
+        f2_t: "Low-RAM Streaming Extraction",
+        f2_d: "Uses a disk-backed SectionReader so installers weighing hundreds of MB extract smoothly.",
+        f3_t: "Registry, Service & Context Menu",
+        f3_d: "Registers Add/Remove Programs, Desktop/Start Menu shortcuts, autostart, system PATH, and Windows Services.",
+        f4_t: "Clean %TEMP% Uninstaller",
+        f4_d: "Copies the clean front stub as uninstall.exe with install_manifest.json for complete self-deleting removal.",
+        f5_t: "Authenticode Signing Compatible",
+        f5_d: "locate_overlay() inspects the PE Certificate Table offset so payloads still resolve after EV Code Signing.",
+        f6_t: "Commercial-Friendly License",
+        f6_d: "MIT / Apache-2.0 licensed — free for commercial products without any 'Non-commercial use only' banner.",
+        use_title: "1 JSON Config, 1 Build Command",
+        use_sub: "No proprietary scripting language required. Write one JSON file and compile with nantara-setup.exe.",
+        dl_title: "Downloads & Verification",
+        dl_sub: "All releases ship with official SHA-256 checksums.",
+        th_pkg: "Package",
+        th_ver: "Version",
+        th_plat: "Platform",
+        th_act: "Links",
+        don_title: "Support NantaraSetup & Enterprise Support",
+        don_desc: "NantaraSetup is free for personal and commercial projects alike. If your team finds it valuable, consider making a voluntary donation or requesting Commercial Support (Custom Wizard Branding, CI/CD & Code Signing automation, Priority Support).",
+        don_l1: "Community Donations: Fund Zstd/LZMA2 compression and new features",
+        don_l2: "Commercial Support Pack: Dedicated integration help for businesses",
+        don_btn1: "Donate / Contact Support (WhatsApp)",
+        don_btn2: "Star on GitHub"
+      }
+    };
+
+    const idCache = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      idCache[el.getAttribute('data-i18n')] = el.textContent;
+    });
+
+    let currentLang = 'id';
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        el.textContent = currentLang === 'en' ? (dict.en[k] || idCache[k]) : idCache[k];
+      });
+    });
+  </script>
+</body>
+</html>

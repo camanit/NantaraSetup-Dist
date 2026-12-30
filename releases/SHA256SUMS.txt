@@ -1,0 +1,3 @@
+﻿80fbc77815fa08aee4634f0b9991ac13aad168607e22dbcac00d4e481cd24761  NantaraSetup-v0.1.0-windows-x64.zip
+ef4da5a35dd3973e6ed622ad6b46769516f4bf951b3f558bddd80afcc3ef9e71  nantara-setup.exe
+a7243e1534bbcf21f5fbde25ffcd3d9ec95e6cdaae923187b7abec47e5aa2e59  nantara-stub.exe

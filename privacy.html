@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — NantaraSetup</title>
+  <link rel="icon" type="image/x-icon" href="/assets/nantara.ico" />
+  <style>
+    :root { --bg: #070b14; --card: #0f172a; --border: rgba(56,189,248,0.2); --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    main { max-width: 860px; margin: 40px auto; padding: 0 20px 60px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
+    h1 { font-size: 28px; color: #fff; margin-bottom: 8px; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    h2 { font-size: 18px; color: var(--accent); margin: 24px 0 10px; }
+    p, li { color: #cbd5e1; font-size: 15px; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="/" class="brand"><img src="/assets/nantara-icon.png" alt="NantaraSetup" /> NantaraSetup</a>
+      <div class="nav-links">
+        <a href="/">Beranda</a>
+        <a href="/privacy" class="active">Privasi</a>
+        <a href="/terms">Ketentuan</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Kebijakan Privasi (Privacy Policy)</h1>
+      <div class="updated">Terakhir diperbarui: 30 Desember 2026 &bull; NantaraSetup / CTARTech</div>
+
+      <p><strong>NantaraSetup</strong> adalah alat pembangun paket instalasi Windows (<em>Native Windows Installer Builder</em>) yang dirancang bekerja <strong>100% secara lokal (offline-first)</strong> pada perangkat pengguna dan pengembang.</p>
+
+      <h2>1. Tidak Ada Telemetri di Stub &amp; Compiler</h2>
+      <ul>
+        <li><code>nantara-setup.exe</code> (Compiler) bekerja sepenuhnya di mesin build Anda tanpa mengirim daftar berkas, konfigurasi JSON, ataupun kode sumber ke server eksternal.</li>
+        <li><code>nantara-stub.exe</code> (Runtime Installer &amp; Uninstaller) tidak mengumpulkan analitik penggunaan, alamat IP, nama perangkat, atau daftar aplikasi terpasang pengguna akhir.</li>
+      </ul>
+
+      <h2>2. Data Lokal yang Ditulis Saat Instalasi</h2>
+      <p>Saat pengguna akhir menjalankan installer yang dibangun dengan NantaraSetup, berkas berikut hanya disimpan secara lokal di perangkat pengguna untuk keperluan instalasi dan pencopotan bersih (<em>uninstall</em>):</p>
+      <ul>
+        <li>Berkas aplikasi dan <code>uninstall.exe</code> di folder instalasi pilihan pengguna.</li>
+        <li>Log lokal <code>install_manifest.json</code> (berisi daftar path berkas, shortcut, dan kunci registry yang dibuat agar dapat dihapus tuntas saat uninstall).</li>
+        <li>Entri standar Windows Registry (<code>Uninstall</code>, serta <code>Run</code> / context menu hanya jika diaktifkan dalam konfigurasi installer).</li>
+      </ul>
+
+      <h2>3. Situs Web &amp; Donasi</h2>
+      <p>Situs distribusi ini adalah halaman statis. Jika Anda memilih untuk berdonasi atau menghubungi layanan dukungan komersial melalui kanal pihak ketiga (seperti WhatsApp atau platform donasi), pemrosesan data pembayaran mengikuti kebijakan privasi penyedia layanan masing-masing. Kami tidak menyimpan data kartu pembayaran Anda di situs ini.</p>
+
+      <h2>4. Kontak</h2>
+      <p>Pertanyaan terkait privasi atau dukungan teknis dapat disampaikan melalui WhatsApp resmi di <strong>+62 812-6000-6666</strong> atau repositori distribusi <a href="https://github.com/camanit/NantaraSetup-Dist" style="color:#38bdf8;">github.com/camanit/NantaraSetup-Dist</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 NantaraSetup &mdash; PT Antivirus Ancaman Indonesia / CTARTech Ecosystem &bull; <a href="/terms" style="color:#38bdf8;text-decoration:none;">Ketentuan Penggunaan</a>
+  </footer>
+</body>
+</html>
