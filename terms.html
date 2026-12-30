@@ -13,9 +13,13 @@
     .nav { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn {
+      background: rgba(56,189,248,0.12); border: 1px solid var(--border); color: var(--accent);
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
     main { max-width: 860px; margin: 40px auto; padding: 0 20px 60px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
     h1 { font-size: 28px; color: #fff; margin-bottom: 8px; }
@@ -32,39 +36,78 @@
     <nav class="nav">
       <a href="/" class="brand"><img src="/assets/nantara-icon.png" alt="NantaraSetup" /> NantaraSetup</a>
       <div class="nav-links">
-        <a href="/">Beranda</a>
-        <a href="/privacy">Privasi</a>
-        <a href="/terms" class="active">Ketentuan</a>
+        <a href="/" data-i18n="nav_home">Beranda</a>
+        <a href="/privacy" data-i18n="nav_privacy">Privasi</a>
+        <a href="/terms" class="active" data-i18n="nav_terms">Ketentuan</a>
+        <button class="lang-btn" id="langToggle" type="button">EN / ID</button>
       </div>
     </nav>
   </header>
 
   <main>
     <div class="card">
-      <span class="badge">MIT / Apache-2.0 &bull; Bebas Komersial</span>
-      <h1>Ketentuan Penggunaan &amp; Lisensi</h1>
-      <div class="updated">Terakhir diperbarui: 30 Desember 2026 &bull; NantaraSetup / CTARTech</div>
+      <span class="badge" data-i18n="badge">MIT / Apache-2.0 &bull; Bebas Komersial</span>
+      <h1 data-i18n="title">Ketentuan Penggunaan &amp; Lisensi</h1>
+      <div class="updated" data-i18n="updated">Terakhir diperbarui: 30 Desember 2026 &bull; NantaraSetup / CTARTech</div>
 
-      <h2>1. Hak Penggunaan Gratis &amp; Komersial</h2>
-      <p><strong>NantaraSetup</strong> (<code>nantara-setup.exe</code> dan <code>nantara-stub.exe</code>) bebas digunakan tanpa biaya royalti untuk:</p>
+      <h2 data-i18n="h1">1. Hak Penggunaan Gratis &amp; Komersial</h2>
+      <p data-i18n="p1"><strong>NantaraSetup</strong> (<code>nantara-setup.exe</code> dan <code>nantara-stub.exe</code>) bebas digunakan tanpa biaya royalti untuk:</p>
       <ul>
-        <li>Proyek pribadi, edukasi, riset, dan perangkat lunak <em>open-source</em>.</li>
-        <li>Distribusi perangkat lunak komersial, produk enterprise, maupun aplikasi internal instansi/perusahaan tanpa batas jumlah instalasi dan tanpa label <em>"Non-commercial use only"</em>.</li>
+        <li data-i18n="l1a">Proyek pribadi, edukasi, riset, dan perangkat lunak <em>open-source</em>.</li>
+        <li data-i18n="l1b">Distribusi perangkat lunak komersial, produk enterprise, maupun aplikasi internal instansi/perusahaan tanpa batas jumlah instalasi dan tanpa label <em>"Non-commercial use only"</em>.</li>
       </ul>
 
-      <h2>2. Donasi &amp; Dukungan Komersial (Opsional)</h2>
-      <p>Seperti semangat alat pembangun installer komunitas, penggunaan NantaraSetup bersifat gratis. Perusahaan atau individu yang terbantu sangat dianjurkan memberikan <strong>donasi sukarela</strong> atau berlangganan paket <strong>Commercial Support &amp; Custom Branding</strong> untuk mendukung pengembangan fitur baru (seperti dukungan LZMA2/Zstd, pembaruan UI, serta integrasi signing CI/CD).</p>
+      <h2 data-i18n="h2">2. Donasi &amp; Dukungan Komersial (Opsional)</h2>
+      <p data-i18n="p2">Seperti semangat alat pembangun installer komunitas, penggunaan NantaraSetup bersifat gratis. Perusahaan atau individu yang terbantu sangat dianjurkan memberikan <strong>donasi sukarela</strong> atau berlangganan paket <strong>Commercial Support &amp; Custom Branding</strong> untuk mendukung pengembangan fitur baru (seperti dukungan LZMA2/Zstd, pembaruan UI, serta integrasi signing CI/CD).</p>
 
-      <h2>3. Penggunaan yang Dilarang</h2>
-      <p>Anda dilarang menggunakan NantaraSetup untuk membungkus, menyamarkan, atau mendistribusikan malware, ransomware, trojan, spyware, adware, atau perangkat lunak berbahaya yang melanggar hukum yang berlaku.</p>
+      <h2 data-i18n="h3">3. Penggunaan yang Dilarang</h2>
+      <p data-i18n="p3">Anda dilarang menggunakan NantaraSetup untuk membungkus, menyamarkan, atau mendistribusikan malware, ransomware, trojan, spyware, adware, atau perangkat lunak berbahaya yang melanggar hukum yang berlaku.</p>
 
-      <h2>4. Penafian Tanggung Jawab (Disclaimer)</h2>
-      <p>Perangkat lunak ini disediakan <em>"AS IS"</em> tanpa jaminan apa pun. Pembuat paket instalasi bertanggung jawab penuh atas isi berkas payload, konfigurasi registry/service, kepatuhan lisensi perangkat lunak yang dikemas, serta penandatanganan digital (Code Signing) masing-masing aplikasi.</p>
+      <h2 data-i18n="h4">4. Penafian Tanggung Jawab (Disclaimer)</h2>
+      <p data-i18n="p4">Perangkat lunak ini disediakan <em>"AS IS"</em> tanpa jaminan apa pun. Pembuat paket instalasi bertanggung jawab penuh atas isi berkas payload, konfigurasi registry/service, kepatuhan lisensi perangkat lunak yang dikemas, serta penandatanganan digital (Code Signing) masing-masing aplikasi.</p>
     </div>
   </main>
 
   <footer>
-    &copy; 2026 NantaraSetup &mdash; CTARTech Ecosystem &bull; <a href="/privacy" style="color:#38bdf8;text-decoration:none;">Kebijakan Privasi</a>
+    &copy; 2026 NantaraSetup &mdash; CTARTech Ecosystem &bull; <a href="/privacy" style="color:#38bdf8;text-decoration:none;" data-i18n="nav_privacy">Kebijakan Privasi</a>
   </footer>
+
+  <script>
+    const en = {
+      nav_home: "Home",
+      nav_privacy: "Privacy",
+      nav_terms: "Terms",
+      badge: "MIT / Apache-2.0 • Commercial-Friendly",
+      title: "Terms of Use & License",
+      updated: "Last updated: December 30, 2026 • NantaraSetup / CTARTech",
+      h1: "1. Free & Commercial Usage Rights",
+      p1: "<strong>NantaraSetup</strong> (<code>nantara-setup.exe</code> and <code>nantara-stub.exe</code>) may be used royalty-free for:",
+      l1a: "Personal, educational, research, and open-source software projects.",
+      l1b: "Commercial software distribution, enterprise products, and internal corporate/government deployments with unlimited installations and no \"Non-commercial use only\" restrictions.",
+      h2: "2. Donations & Commercial Support (Optional)",
+      p2: "In the spirit of community installer builders, NantaraSetup is free to use. Companies or individuals who benefit from it are warmly encouraged to make a <strong>voluntary donation</strong> or subscribe to <strong>Commercial Support & Custom Branding</strong> to fund ongoing features (such as LZMA2/Zstd compression, UI updates, and CI/CD signing integration).",
+      h3: "3. Prohibited Use",
+      p3: "You may not use NantaraSetup to package, disguise, or distribute malware, ransomware, trojans, spyware, adware, or any unlawful malicious software.",
+      h4: "4. Disclaimer of Warranty",
+      p4: 'This software is provided <em>"AS IS"</em> without warranty of any kind. Package authors bear sole responsibility for payload contents, registry/service configuration, third-party software licensing, and digital Code Signing of their resulting installers.'
+    };
+    const idCache = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { idCache[el.dataset.i18n] = el.innerHTML; });
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('nantara_lang', lang);
+      document.title = lang === 'en' ? 'Terms of Use & License — NantaraSetup' : 'Ketentuan Penggunaan & Lisensi — NantaraSetup';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        el.innerHTML = lang === 'en' ? (en[k] || idCache[k]) : idCache[k];
+      });
+    }
+    let currentLang = localStorage.getItem('nantara_lang') || 'id';
+    if (currentLang === 'en') applyLang('en');
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyLang(currentLang);
+    });
+  </script>
 </body>
 </html>

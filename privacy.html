@@ -13,9 +13,13 @@
     .nav { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn {
+      background: rgba(56,189,248,0.12); border: 1px solid var(--border); color: var(--accent);
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
     main { max-width: 860px; margin: 40px auto; padding: 0 20px 60px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
     h1 { font-size: 28px; color: #fff; margin-bottom: 8px; }
@@ -31,44 +35,85 @@
     <nav class="nav">
       <a href="/" class="brand"><img src="/assets/nantara-icon.png" alt="NantaraSetup" /> NantaraSetup</a>
       <div class="nav-links">
-        <a href="/">Beranda</a>
-        <a href="/privacy" class="active">Privasi</a>
-        <a href="/terms">Ketentuan</a>
+        <a href="/" data-i18n="nav_home">Beranda</a>
+        <a href="/privacy" class="active" data-i18n="nav_privacy">Privasi</a>
+        <a href="/terms" data-i18n="nav_terms">Ketentuan</a>
+        <button class="lang-btn" id="langToggle" type="button">EN / ID</button>
       </div>
     </nav>
   </header>
 
   <main>
     <div class="card">
-      <h1>Kebijakan Privasi (Privacy Policy)</h1>
-      <div class="updated">Terakhir diperbarui: 30 Desember 2026 &bull; NantaraSetup / CTARTech</div>
+      <h1 data-i18n="title">Kebijakan Privasi (Privacy Policy)</h1>
+      <div class="updated" data-i18n="updated">Terakhir diperbarui: 30 Desember 2026 &bull; NantaraSetup / CTARTech</div>
 
-      <p><strong>NantaraSetup</strong> adalah alat pembangun paket instalasi Windows (<em>Native Windows Installer Builder</em>) yang dirancang bekerja <strong>100% secara lokal (offline-first)</strong> pada perangkat pengguna dan pengembang.</p>
+      <p data-i18n="intro"><strong>NantaraSetup</strong> adalah alat pembangun paket instalasi Windows (<em>Native Windows Installer Builder</em>) yang dirancang bekerja <strong>100% secara lokal (offline-first)</strong> pada perangkat pengguna dan pengembang.</p>
 
-      <h2>1. Tidak Ada Telemetri di Stub &amp; Compiler</h2>
+      <h2 data-i18n="h1">1. Tidak Ada Telemetri di Stub &amp; Compiler</h2>
       <ul>
-        <li><code>nantara-setup.exe</code> (Compiler) bekerja sepenuhnya di mesin build Anda tanpa mengirim daftar berkas, konfigurasi JSON, ataupun kode sumber ke server eksternal.</li>
-        <li><code>nantara-stub.exe</code> (Runtime Installer &amp; Uninstaller) tidak mengumpulkan analitik penggunaan, alamat IP, nama perangkat, atau daftar aplikasi terpasang pengguna akhir.</li>
+        <li data-i18n="l1a"><code>nantara-setup.exe</code> (Compiler) bekerja sepenuhnya di mesin build Anda tanpa mengirim daftar berkas, konfigurasi JSON, ataupun kode sumber ke server eksternal.</li>
+        <li data-i18n="l1b"><code>nantara-stub.exe</code> (Runtime Installer &amp; Uninstaller) tidak mengumpulkan analitik penggunaan, alamat IP, nama perangkat, atau daftar aplikasi terpasang pengguna akhir.</li>
       </ul>
 
-      <h2>2. Data Lokal yang Ditulis Saat Instalasi</h2>
-      <p>Saat pengguna akhir menjalankan installer yang dibangun dengan NantaraSetup, berkas berikut hanya disimpan secara lokal di perangkat pengguna untuk keperluan instalasi dan pencopotan bersih (<em>uninstall</em>):</p>
+      <h2 data-i18n="h2">2. Data Lokal yang Ditulis Saat Instalasi</h2>
+      <p data-i18n="p2">Saat pengguna akhir menjalankan installer yang dibangun dengan NantaraSetup, berkas berikut hanya disimpan secara lokal di perangkat pengguna untuk keperluan instalasi dan pencopotan bersih (<em>uninstall</em>):</p>
       <ul>
-        <li>Berkas aplikasi dan <code>uninstall.exe</code> di folder instalasi pilihan pengguna.</li>
-        <li>Log lokal <code>install_manifest.json</code> (berisi daftar path berkas, shortcut, dan kunci registry yang dibuat agar dapat dihapus tuntas saat uninstall).</li>
-        <li>Entri standar Windows Registry (<code>Uninstall</code>, serta <code>Run</code> / context menu hanya jika diaktifkan dalam konfigurasi installer).</li>
+        <li data-i18n="l2a">Berkas aplikasi dan <code>uninstall.exe</code> di folder instalasi pilihan pengguna.</li>
+        <li data-i18n="l2b">Log lokal <code>install_manifest.json</code> (berisi daftar path berkas, shortcut, dan kunci registry yang dibuat agar dapat dihapus tuntas saat uninstall).</li>
+        <li data-i18n="l2c">Entri standar Windows Registry (<code>Uninstall</code>, serta <code>Run</code> / context menu hanya jika diaktifkan dalam konfigurasi installer).</li>
       </ul>
 
-      <h2>3. Situs Web &amp; Donasi</h2>
-      <p>Situs distribusi ini adalah halaman statis. Jika Anda memilih untuk berdonasi atau menghubungi layanan dukungan komersial melalui kanal pihak ketiga (seperti WhatsApp atau platform donasi), pemrosesan data pembayaran mengikuti kebijakan privasi penyedia layanan masing-masing. Kami tidak menyimpan data kartu pembayaran Anda di situs ini.</p>
+      <h2 data-i18n="h3">3. Situs Web &amp; Donasi</h2>
+      <p data-i18n="p3">Situs distribusi ini adalah halaman statis. Jika Anda memilih untuk berdonasi atau menghubungi layanan dukungan komersial melalui kanal pihak ketiga (seperti WhatsApp atau platform donasi), pemrosesan data pembayaran mengikuti kebijakan privasi penyedia layanan masing-masing. Kami tidak menyimpan data kartu pembayaran Anda di situs ini.</p>
 
-      <h2>4. Kontak</h2>
-      <p>Pertanyaan terkait privasi atau dukungan teknis dapat disampaikan melalui WhatsApp resmi di <strong>+62 812-6000-6666</strong> atau repositori distribusi <a href="https://github.com/camanit/NantaraSetup-Dist" style="color:#38bdf8;">github.com/camanit/NantaraSetup-Dist</a>.</p>
+      <h2 data-i18n="h4">4. Kontak</h2>
+      <p data-i18n="p4">Pertanyaan terkait privasi atau dukungan teknis dapat disampaikan melalui WhatsApp resmi di <strong>+62 812-6000-6666</strong> atau repositori distribusi <a href="https://github.com/camanit/NantaraSetup-Dist" style="color:#38bdf8;">github.com/camanit/NantaraSetup-Dist</a>.</p>
     </div>
   </main>
 
   <footer>
-    &copy; 2026 NantaraSetup &mdash; CTARTech Ecosystem &bull; <a href="/terms" style="color:#38bdf8;text-decoration:none;">Ketentuan Penggunaan</a>
+    &copy; 2026 NantaraSetup &mdash; CTARTech Ecosystem &bull; <a href="/terms" style="color:#38bdf8;text-decoration:none;" data-i18n="nav_terms">Ketentuan Penggunaan</a>
   </footer>
+
+  <script>
+    const en = {
+      nav_home: "Home",
+      nav_privacy: "Privacy",
+      nav_terms: "Terms",
+      title: "Privacy Policy",
+      updated: "Last updated: December 30, 2026 • NantaraSetup / CTARTech",
+      intro: "<strong>NantaraSetup</strong> is a native Windows Installer Builder designed to operate <strong>100% locally (offline-first)</strong> on developer and end-user devices.",
+      h1: "1. Zero Telemetry in Stub & Compiler",
+      l1a: "<code>nantara-setup.exe</code> (Compiler) runs entirely on your build machine without transmitting file lists, JSON configs, or source code to external servers.",
+      l1b: "<code>nantara-stub.exe</code> (Runtime Installer & Uninstaller) does not collect usage analytics, IP addresses, device names, or installed app inventories.",
+      h2: "2. Local Data Written During Installation",
+      p2: "When an end user runs an installer built with NantaraSetup, the following items are stored strictly locally on the device for installation and clean removal:",
+      l2a: "Application files and <code>uninstall.exe</code> inside the user-selected installation directory.",
+      l2b: "Local log <code>install_manifest.json</code> (recording installed file paths, shortcuts, and registry keys so they can be cleanly removed on uninstall).",
+      l2c: "Standard Windows Registry entries (<code>Uninstall</code>, plus <code>Run</code> / Explorer context menu only when enabled in the installer config).",
+      h3: "3. Website & Donations",
+      p3: "This distribution site is static. If you choose to donate or contact commercial support via third-party channels (such as WhatsApp or donation platforms), payment processing is governed by those providers' privacy policies. We do not store payment card data on this site.",
+      h4: "4. Contact",
+      p4: 'Privacy or technical support inquiries may be directed via official WhatsApp at <strong>+62 812-6000-6666</strong> or <a href="https://github.com/camanit/NantaraSetup-Dist" style="color:#38bdf8;">github.com/camanit/NantaraSetup-Dist</a>.'
+    };
+    const idCache = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { idCache[el.dataset.i18n] = el.innerHTML; });
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('nantara_lang', lang);
+      document.title = lang === 'en' ? 'Privacy Policy — NantaraSetup' : 'Kebijakan Privasi — NantaraSetup';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        el.innerHTML = lang === 'en' ? (en[k] || idCache[k]) : idCache[k];
+      });
+    }
+    let currentLang = localStorage.getItem('nantara_lang') || 'id';
+    if (currentLang === 'en') applyLang('en');
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyLang(currentLang);
+    });
+  </script>
 </body>
 </html>

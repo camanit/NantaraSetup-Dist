@@ -373,14 +373,19 @@ nantara-setup.exe build installer.json -o Aplikasi_v1.0.0_Setup.exe</pre></div>
       idCache[el.getAttribute('data-i18n')] = el.textContent;
     });
 
-    let currentLang = 'id';
-    document.getElementById('langToggle').addEventListener('click', () => {
-      currentLang = currentLang === 'id' ? 'en' : 'id';
-      document.documentElement.lang = currentLang;
+    let currentLang = localStorage.getItem('nantara_lang') || 'id';
+    function applyIndexLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('nantara_lang', lang);
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
-        el.textContent = currentLang === 'en' ? (dict.en[k] || idCache[k]) : idCache[k];
+        el.textContent = lang === 'en' ? (dict.en[k] || idCache[k]) : idCache[k];
       });
+    }
+    if (currentLang === 'en') applyIndexLang('en');
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyIndexLang(currentLang);
     });
   </script>
 </body>
